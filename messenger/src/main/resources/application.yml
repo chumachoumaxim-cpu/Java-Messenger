@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: messenger
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/messenger
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 0
+
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  access-token-expiration: ${JWT_ACCESS_EXPIRATION:900000}      # 15 минут
+  refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000} # 7 дней
+
+logging:
+  level:
+    root: WARN
+    org.springframework: WARN
+    com.chumachou.messenger: INFO
+
+server:
+  port: 8080
